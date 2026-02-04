@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f7c6d0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px 70px;
+      border-radius: 20px;
+      text-align: center;
+      width: 360px;
+      position: relative;
+      box-sizing: border-box;
+      z-index: 1;
+    }
+
+    h2 {
+      margin: 0 0 50px;
+      font-weight: 500;
+    }
+
+    .emoji {
+      font-size: 42px;
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 8px;
+      border-radius: 50%;
+    }
+
+    button {
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    #yes {
+      background: #ff4f87;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      position: absolute;
+      left: 65px;
+      bottom: 25px;
+    }
+
+    /* 🔒 SHAPE-LOCKED NO BUTTON */
+    #no {
+      background: #e0e0e0;
+      color: #333;
+      font-size: 12px;
+
+      padding: 4px 10px;
+      height: auto;
+      line-height: 1;
+      white-space: nowrap;
+
+      display: inline-block;
+      box-sizing: content-box;
+
+      position: fixed;
+      left: 60%;
+      top: 55%;
+      z-index: 2;
+    }
+
+    .success {
+      animation: smoothIn 0.4s ease forwards;
+    }
+
+    @keyframes smoothIn {
+      from {
+        transform: scale(0.96);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="emoji">😈</div>
+    <h2>Athul, will you be my Valentine?(it's a threat)</h2>
+    <button id="yes">Yes baby</button>
+  </div>
+
+  <button id="no">No</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.querySelector(".card");
+
+    document.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+
+      const noX = rect.left + rect.width / 2;
+      const noY = rect.top + rect.height / 2;
+
+      const dx = noX - e.clientX;
+      const dy = noY - e.clientY;
+
+      const distance = Math.hypot(dx, dy);
+
+      if (distance < 140) {
+        const factor = 2.4;
+
+        let newLeft = noBtn.offsetLeft + dx * factor;
+        let newTop = noBtn.offsetTop + dy * factor;
+
+        const maxX = window.innerWidth - rect.width;
+        const maxY = window.innerHeight - rect.height;
+
+        newLeft = Math.max(0, Math.min(newLeft, maxX));
+        newTop = Math.max(0, Math.min(newTop, maxY));
+
+        noBtn.style.left = newLeft + "px";
+        noBtn.style.top = newTop + "px";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+    card.classList.add("success");
+
+    card.innerHTML = `
+        <h2>Nice choice.</h2>
+        <p>See you on the 14th, baby.</p>
+
+        <div class="tenor-gif-embed"
+        data-postid="17774163580275507790"
+        data-share-method="host"
+        data-aspect-ratio="1"
+        data-width="100%">
+        <a href="https://tenor.com/view/i-love-you-iloveyou-i-love-it-love-you-love-u-gif-17774163580275507790">
+            I Love You Sticker
+        </a>
+        </div>
+    `;
+
+    // remove NO button
+    noBtn.style.display = "none";
+
+    // load Tenor script dynamically
+    const script = document.createElement("script");
+    script.src = "https://tenor.com/embed.js";
+    script.async = true;
+    document.body.appendChild(script);
+    });
+
+  </script>
+</body>
+</html>
